@@ -21,10 +21,8 @@ const transporter = nodemailer.createTransport({
 app.post('/api/contact', async (req, res) => {
   const { Name, Email, Phone, Service, Budget, Message, _honey } = req.body;
 
-  // 1. Spam Protection (Honeypot)
-    // 1. Spam Protection (Honeypot)
-  // अगर _honey में कोई टेक्स्ट है (स्पैम बॉट ने भरा है), तभी रोकें
-  if (_honey && _honey.length > 0) { 
+       // Spam Protection (Honeypot)
+  if (_honey && _honey.trim() !== "") { 
     console.log("Spam detected via Honeypot!");
     return res.status(400).json({ message: 'Spam detected' });
   }
